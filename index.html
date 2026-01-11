@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Form Rehberi | Dark Mode</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        /* --- ÖZEL DARK MODE AYARLARI --- */
+        
+        /* 1. Sayfa Arka Planını Tam Siyah Yap */
+        body {
+            background-color: #000000 !important;
+            color: #e0e0e0; /* Göz yormayan kırık beyaz */
+        }
+
+        /* 2. Kartların Rengini Ayarla (Siyahın üstünde belli olması için çok koyu gri) */
+        .card {
+            background-color: #121212; 
+            border: 1px solid #333;
+        }
+
+        /* 3. Kod Blokları (Terminal Havası) */
+        .code-block {
+            background-color: #050505;
+            color: #00ff41; /* Hacker yeşili veya açık mavi */
+            border: 1px solid #333;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Kod içindeki HTML etiket renkleri */
+        .code-tag { color: #569cd6; } /* Mavi */
+        .code-attr { color: #9cdcfe; } /* Açık Mavi */
+        .code-val { color: #ce9178; }  /* Turuncu */
+
+        /* 4. Önizleme Kutusu */
+        .preview-box {
+            border: 1px dashed #444;
+            padding: 20px;
+            border-radius: 5px;
+            background-color: #1a1a1a; /* Form elemanlarının belli olduğu gri */
+            margin-bottom: 10px;
+        }
+
+        /* Sidebar (Sol Menü) Ayarları */
+        .sidebar {
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 100px);
+            overflow-y: auto;
+            border-right: 1px solid #333;
+            padding-right: 10px;
+        }
+
+        /* Sol Menü Linkleri */
+        .list-group-item {
+            background-color: #000000; /* Menü arka planı siyah */
+            color: #aaa;
+            border: none;
+        }
+        .list-group-item:hover {
+            background-color: #111;
+            color: #fff;
+        }
+        .list-group-item.active {
+            background-color: #0d6efd !important; /* Aktif link mavi */
+            color: #fff;
+            border-radius: 5px;
+        }
+
+        /* Başlık Çizgisi */
+        .section-title {
+            border-left: 5px solid #0d6efd;
+            padding-left: 15px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#sidebar-menu" data-bs-offset="100" tabindex="0">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-secondary sticky-top">
+        <div class="container-fluid px-5">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-terminal-fill me-2"></i>DarkForm<span class="text-primary">Guide</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Dokümantasyon</a></li>
+                    <li class="nav-item"><a class="btn btn-outline-light btn-sm ms-2" href="#">GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-5 my-5">
+        <div class="row">
+            
+            <div class="col-md-3 col-lg-2 d-none d-md-block">
+                <nav id="sidebar-menu" class="sidebar">
+                    <p class="text-uppercase text-muted small fw-bold mb-3 ms-3">İçindekiler</p>
+                    <div class="list-group list-group-flush">
+                        <a class="list-group-item list-group-item-action" href="#giris">Giriş</a>
+                        <a class="list-group-item list-group-item-action" href="#input-text">Input (Metin)</a>
+                        <a class="list-group-item list-group-item-action" href="#select-box">Select (Seçim)</a>
+                        <a class="list-group-item list-group-item-action" href="#checks-radios">Check & Radio</a>
+                        <a class="list-group-item list-group-item-action" href="#range">Range (Aralık)</a>
+                        <a class="list-group-item list-group-item-action" href="#floating">Floating Labels</a>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="col-md-9 col-lg-10">
+                
+                <section id="giris" class="mb-5">
+                    <h1 class="display-4 fw-bold text-white">Bootstrap Form Rehberi</h1>
+                    <p class="lead text-secondary">Karanlık modda HTML form elementlerinin kullanımı ve kod örnekleri.</p>
+                    <hr class="border-secondary">
+                </section>
+
+                <section id="input-text">
+                    <h3 class="section-title">1. Temel Inputlar</h3>
+                    <p>Bootstrap <code>data-bs-theme="dark"</code> özelliği sayesinde tüm inputlar otomatik olarak koyu renge bürünür.</p>
+                    
+                    <div class="card mb-4 shadow">
+                        <div class="card-header border-secondary bg-transparent text-muted small">
+                            Canlı Önizleme
+                        </div>
+                        <div class="card-body">
+                            <div class="preview-box">
+                                <div class="mb-3">
+                                    <label for="exampleInput" class="form-label">Kullanıcı Adı</label>
+                                    <input type="text" class="form-control" id="exampleInput" placeholder="Kullanıcı adınızı girin">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exampleColor" class="form-label">Tema Rengi</label>
+                                    <input type="color" class="form-control form-control-color" id="exampleColor" value="#0d6efd">
+                                </div>
+                            </div>
+
+                            <h6 class="text-muted mt-4">Kaynak Kod:</h6>
+                            <div class="code-block">
+&lt;<span class="code-tag">input</span> <span class="code-attr">type</span>=<span class="code-val">"text"</span> <span class="code-attr">class</span>=<span class="code-val">"form-control"</span> <span class="code-attr">placeholder</span>=<span class="code-val">"..."</span>&gt;
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="select-box">
+                    <h3 class="section-title">2. Select (Açılır Liste)</h3>
+                    <p>Liste seçimleri koyu arka planda beyaz metin ile görünür.</p>
+
+                    <div class="card mb-4 shadow">
+                        <div class="card-body">
+                            <div class="preview-box">
+                                <select class="form-select mb-3">
+                                    <option selected>Yazılım Dili Seçiniz</option>
+                                    <option value="1">HTML / CSS</option>
+                                    <option value="2">JavaScript</option>
+                                    <option value="3">Python</option>
+                                </select>
+                            </div>
+
+                            <div class="code-block">
+&lt;<span class="code-tag">select</span> <span class="code-attr">class</span>=<span class="code-val">"form-select"</span>&gt;
+  &lt;<span class="code-tag">option</span>&gt;Seçenek 1&lt;/<span class="code-tag">option</span>&gt;
+&lt;/<span class="code-tag">select</span>&gt;
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="checks-radios">
+                    <h3 class="section-title">3. Switch & Radio</h3>
+                    <p>Onay kutuları ve anahtarlar neon mavi vurgusuyla koyu temada harika görünür.</p>
+
+                    <div class="card mb-4 shadow">
+                        <div class="card-body">
+                            <div class="preview-box">
+                                <div class="form-check form-switch mb-3">
+                                    <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" checked>
+                                    <label class="form-check-label" for="flexSwitchCheckChecked">Bildirimleri Aç</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tema" id="tema1" checked>
+                                    <label class="form-check-label" for="tema1">Dark Tema</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="tema" id="tema2">
+                                    <label class="form-check-label" for="tema2">Light Tema</label>
+                                </div>
+                            </div>
+                            
+                            <div class="code-block">
+&lt;!-- Switch Anahtar --&gt;
+&lt;<span class="code-tag">div</span> <span class="code-attr">class</span>=<span class="code-val">"form-check form-switch"</span>&gt;
+  &lt;<span class="code-tag">input</span> <span class="code-attr">class</span>=<span class="code-val">"form-check-input"</span> <span class="code-attr">type</span>=<span class="code-val">"checkbox"</span>&gt;
+&lt;/<span class="code-tag">div</span>&gt;
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="range">
+                    <h3 class="section-title">4. Range Slider</h3>
+                    <div class="card mb-4 shadow">
+                        <div class="card-body">
+                            <div class="preview-box">
+                                <label for="customRange1" class="form-label">Parlaklık Seviyesi</label>
+                                <input type="range" class="form-range" id="customRange1">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="floating">
+                    <h3 class="section-title">5. Floating Labels</h3>
+                    <div class="card mb-4 shadow">
+                        <div class="card-body">
+                            <div class="preview-box">
+                                <div class="form-floating mb-3">
+                                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                    <label for="floatingInput">E-posta Adresi</label>
+                                </div>
+                                <div class="form-floating">
+                                    <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
+                                    <label for="floatingPassword">Şifre</label>
+                                </div>
+                            </div>
+                            <div class="code-block">
+&lt;<span class="code-tag">div</span> <span class="code-attr">class</span>=<span class="code-val">"form-floating"</span>&gt; ... &lt;/<span class="code-tag">div</span>&gt;
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <footer class="mt-5 py-4 border-top border-secondary text-center text-muted">
+            <small>&copy; 2024 Dark Mode Form Rehberi.</small>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
